@@ -19,6 +19,7 @@
 // ══════════ LO ÚNICO QUE NORMALMENTE VAS A QUERER CAMBIAR ══════════
 
 var DESTINO          = "comitemujerescluster@gmail.com";
+var COPIA_A          = "";   // opcional: otra dirección que reciba copia. Déjalo vacío si no la quieres.
 var REMITENTE        = "Comité de Mujeres Emprendedoras";
 var NOMBRE_DEL_LIBRO = "Registro · Test Comité de Mujeres Emprendedoras";
 var GUARDAR_EN_HOJA  = true;
@@ -29,13 +30,15 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
 
-    MailApp.sendEmail({
+    var correo = {
       to: DESTINO,                        // fijo: el formulario nunca manda una dirección
       subject: d.asunto || "Nueva respuesta del test",
       htmlBody: d.html,
       name: d.remitente || REMITENTE,
       inlineImages: { logofamo: logoBlob() }
-    });
+    };
+    if (COPIA_A) correo.cc = COPIA_A;
+    MailApp.sendEmail(correo);
 
     if (GUARDAR_EN_HOJA) guardar(d);
 
@@ -91,7 +94,7 @@ function logoBlob() {
  * Manda un correo de prueba y deja en el registro la liga del libro.
  */
 function prueba() {
-  MailApp.sendEmail({
+  var c = {
     to: DESTINO,
     subject: "Prueba · Test Comité de Mujeres Emprendedoras",
     htmlBody: '<div style="font-family:Arial;background:#EFEDE6;padding:22px">' +
@@ -99,7 +102,10 @@ function prueba() {
               'Si ves este mensaje y el logo de arriba, el servicio quedó listo.</p></div>',
     name: REMITENTE,
     inlineImages: { logofamo: logoBlob() }
-  });
+  };
+  if (COPIA_A) c.cc = COPIA_A;
+  MailApp.sendEmail(c);
+  Logger.log("Enviado a: " + DESTINO + (COPIA_A ? "  ·  con copia a: " + COPIA_A : "  ·  sin copia"));
   Logger.log("Libro de registro: " + libro().getUrl());
   Logger.log("Correos que te quedan hoy: " + MailApp.getRemainingDailyQuota());
 }
@@ -108,6 +114,8 @@ function diagnostico() {
   Logger.log("Cuenta que ejecuta: " + Session.getEffectiveUser().getEmail());
   Logger.log("Correos disponibles hoy: " + MailApp.getRemainingDailyQuota());
   Logger.log("Destino configurado: " + DESTINO);
+  Logger.log("Copia a: " + (COPIA_A || "(ninguna)"));
+  Logger.log("Filas registradas: " + Math.max(0, hoja("Mujeres").getLastRow() - 1));
   Logger.log("Libro de registro: " + libro().getUrl());
 }
 
