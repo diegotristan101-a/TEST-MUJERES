@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFEDE6">
+<meta name="robots" content="noindex">
+<title>Test — Vinculación · Capacitación · Atracción</title>
+<style>
+:root{
+  --fondo:#EFEDE6; --papel:#FBFAF6; --tinta:#2A2823; --suave:#6B655A;
+  --linea:#DFD9CA; --azulP:#1F4E78; --azulOsc:#12306B; --azulBg:#E4EAF2; --azulBd:#BFCEE0;
+  --verde:#2E7D6B; --verdeBg:#E1EDE9; --verdeBd:#B9D3CB;
+  --azul:#3D6B8F;  --azulB2:#E2EAF1;  --azulD2:#B7C9D9;
+  --ambar:#B07A22; --ambarBg:#F6EEDC; --ambarBd:#E4D2A8;
+  --roja:#BF4730;  --rojaBg:#F5E4E0;  --rojaBd:#E0BDB5;
+  --sombra:0 1px 2px rgba(42,40,35,.05), 0 8px 24px rgba(42,40,35,.06);
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--fondo);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+.topbar{background:var(--papel);border-bottom:3px solid var(--azulP);box-shadow:0 1px 12px rgba(42,40,35,.05)}
+.topbar-in{max-width:860px;margin:0 auto;padding:13px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{height:54px;width:auto;display:block;flex:none}
+.titles{flex:1 1 220px;min-width:0}
+.titles h1{font-family:var(--serif);font-size:20px;line-height:1.15;margin:0;font-weight:600}
+.titles p{margin:4px 0 0;font-size:10.5px;color:var(--azulP);letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.madeby{flex:none;font-size:10px;color:#A39C8C;letter-spacing:.05em;align-self:flex-end;padding-bottom:3px}
+@media (max-width:600px){
+  .logo{height:44px}
+  .titles h1{font-size:16px} .titles p{font-size:9.5px;letter-spacing:.1em}
+  .madeby{width:100%;text-align:left;padding-top:4px}
+}
+
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:14px;box-shadow:var(--sombra);padding:22px;margin-top:18px}
+h2{font-family:var(--serif);font-weight:600;font-size:21px;margin:0 0 6px}
+.lead{color:var(--suave);font-size:14.5px;margin:0 0 18px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--azulP);font-weight:700;margin:0 0 8px}
+.centro{text-align:center}
+.pie{text-align:center;font-size:11px;color:#A39C8C;margin-top:26px;letter-spacing:.04em;line-height:1.6}
+
+.campo{margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.op{font-weight:400;color:var(--suave)}
+input[type=text],input[type=email]{width:100%;padding:12px 14px;font:inherit;font-size:16px;color:var(--tinta);
+  background:#fff;border:1px solid var(--linea);border-radius:10px}
+input:focus-visible,button:focus-visible,a.btn:focus-visible,summary:focus-visible{outline:2px solid var(--azulP);outline-offset:2px}
+input::placeholder{color:#A9A395}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 20px;
+  font:inherit;font-size:15px;font-weight:700;letter-spacing:.03em;background:var(--azulP);color:#fff;
+  border:0;border-radius:11px;cursor:pointer;transition:background .15s ease,transform .1s ease;text-decoration:none}
+.btn:hover{background:var(--azulOsc)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn-fant{background:transparent;color:var(--suave);border:1px solid var(--linea);font-weight:600}
+.btn-fant:hover{background:#F1ECE0;color:var(--tinta)}
+
+/* Aviso de privacidad y consentimiento */
+.priv{border:1px solid var(--linea);border-radius:11px;background:#FCFAF5;margin-bottom:16px;overflow:hidden}
+.priv summary{cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:700;color:var(--azulP);list-style:none}
+.priv summary::-webkit-details-marker{display:none}
+.priv summary::after{content:"  ▾";color:var(--suave)}
+.priv[open] summary::after{content:"  ▴"}
+.priv .cuerpo{padding:0 14px 14px;font-size:12.5px;color:var(--suave);line-height:1.6}
+.priv .cuerpo p{margin:0 0 8px}
+.priv .cuerpo b{color:var(--tinta)}
+.consent{display:flex;gap:10px;align-items:flex-start;background:var(--azulBg);border:1px solid var(--azulBd);
+  border-radius:11px;padding:13px 14px;margin-bottom:16px}
+.consent input{width:19px;height:19px;flex:none;margin:1px 0 0;accent-color:var(--azulP)}
+.consent label{font-size:13px;font-weight:500;margin:0;line-height:1.45;cursor:pointer}
+
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.escala div{background:#F2EDE1;border:1px solid var(--linea);border-radius:8px;padding:8px 4px;text-align:center}
+.escala b{display:block;font-family:var(--serif);font-size:17px;color:var(--azulP)}
+.escala span{font-size:10.5px;color:var(--suave);line-height:1.25;display:block}
+
+.prog{position:sticky;top:0;z-index:20;background:rgba(239,237,230,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--linea);padding:10px 16px;margin:0 -16px 4px}
+.prog-in{max-width:828px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.prog-txt{font-size:12px;font-weight:700;color:var(--suave);white-space:nowrap;letter-spacing:.03em}
+.barra{flex:1;height:7px;background:#DFD9CA;border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--azulP),#3F7BAE);border-radius:99px;transition:width .3s ease}
+
+.bloque{margin-top:26px;padding:13px 16px;border-radius:12px;border:1px solid}
+.bloque h3{margin:0;font-size:15px;font-family:var(--serif);font-weight:600}
+.bloque p{margin:3px 0 0;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+.b-vin{background:var(--verdeBg);border-color:var(--verdeBd)} .b-vin h3{color:#20584C} .b-vin p{color:var(--verde)}
+.b-cap{background:var(--azulB2);border-color:var(--azulD2)}  .b-cap h3{color:#2C4E68} .b-cap p{color:var(--azul)}
+.b-atr{background:var(--ambarBg);border-color:var(--ambarBd)} .b-atr h3{color:#7C5514} .b-atr p{color:var(--ambar)}
+
+.q{background:var(--papel);border:1px solid var(--linea);border-radius:13px;padding:16px 16px 12px;margin-top:12px;scroll-margin-top:80px}
+.q.falta{border-color:var(--roja);background:#FDF6F4}
+.q-cab{display:flex;gap:11px;align-items:flex-start;margin-bottom:12px}
+.q-num{font-family:var(--serif);font-size:13px;font-weight:700;color:#fff;width:26px;height:26px;
+  border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.q-txt{font-size:15.5px;line-height:1.4;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opts label{margin:0;cursor:pointer}
+.opts input{position:absolute;opacity:0;width:0;height:0}
+.op-cara{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:7px 3px;
+  background:#F2EDE1;border:1px solid var(--linea);border-radius:9px;transition:all .14s ease}
+.op-cara b{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--suave);line-height:1}
+.op-cara span{font-size:9.5px;line-height:1.15;text-align:center;color:#8E8778}
+.opts label:hover .op-cara{background:#EBE4D3;border-color:#CFC7B3}
+.opts input:checked + .op-cara{background:var(--azulP);border-color:var(--azulOsc);box-shadow:0 2px 8px rgba(31,78,120,.32)}
+.opts input:checked + .op-cara b,.opts input:checked + .op-cara span{color:#fff}
+.opts input:focus-visible + .op-cara{outline:2px solid var(--azulP);outline-offset:2px}
+@media (max-width:400px){.op-cara span{font-size:8.5px}.op-cara b{font-size:17px}}
+
+.aviso{border-radius:11px;padding:13px 15px;font-size:13.5px;margin-top:16px;border:1px solid}
+.aviso-err{background:var(--rojaBg);border-color:var(--rojaBd);color:#8C3021}
+.palomita{width:62px;height:62px;border-radius:50%;background:var(--verdeBg);border:1px solid var(--verdeBd);display:grid;place-items:center;margin:4px auto 14px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <img class="logo" alt="Famo Alimentos" src="data:image/png;base64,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">
+    <div class="titles">
+      <h1>Test — Vinculación · Capacitación · Atracción</h1>
+      <p>Comité de Mujeres Emprendedoras</p>
+    </div>
+    <div class="madeby">Hecho por Diego Muñoz</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ══ 1. Datos y consentimiento ══════════════════════════ -->
+<section id="p1" class="card">
+  <p class="eyebrow">Antes de empezar</p>
+  <h2>Tus datos</h2>
+  <p class="lead">Lee cuidadosamente cada afirmación y selecciona la opción que mejor refleje la manera en que te identificas con cada situación. No hay respuestas correctas ni incorrectas: responde con sinceridad, considerando tu experiencia, tus habilidades y tu forma habitual de actuar. Son <b>30 afirmaciones</b> y toma alrededor de <b>7 minutos</b>.</p>
+
+  <div class="campo">
+    <label for="f_nombre">Nombre completo</label>
+    <input id="f_nombre" type="text" autocomplete="name" placeholder="Ej. Angie Ramírez">
+  </div>
+  <div class="campo">
+    <label for="f_correo">Tu correo <span class="op">(opcional)</span></label>
+    <input id="f_correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com">
+  </div>
+
+  <details class="priv">
+    <summary>Aviso de privacidad — cómo se usan tus respuestas</summary>
+    <div class="cuerpo">
+      <p><b>Quién trata tus datos.</b> El Comité de Mujeres Emprendedoras, a través del correo <span id="pv_correo"></span>, es responsable del tratamiento de los datos que proporciones en este formulario.</p>
+      <p><b>Qué datos se recaban.</b> Tu nombre y, de manera opcional, tu correo electrónico, junto con tus 30 respuestas y los puntajes que resultan de ellas.</p>
+      <p><b>Para qué se usan.</b> Únicamente para que el comité conozca las fortalezas y las áreas de desarrollo de sus integrantes y oriente con ello sus programas de formación. <b>No se usan para evaluar tu desempeño laboral</b> ni se comparten con terceros ajenos al comité.</p>
+      <p><b>Dónde se guardan.</b> En el correo del comité y en una hoja de cálculo privada. No se transfieren fuera de esos medios.</p>
+      <p><b>Quién ve tus resultados.</b> Los resultados los revisa el comité. Al terminar el test no se muestran en pantalla; si quieres conocer los tuyos, puedes solicitarlos al correo indicado arriba.</p>
+      <p><b>Tus derechos.</b> Puedes solicitar en cualquier momento el acceso, la rectificación, la cancelación de tus datos o la oposición a su tratamiento (derechos ARCO) escribiendo al mismo correo, incluida la petición de que tu registro se anonimice.</p>
+      <p style="margin:0">Aviso emitido conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+    </div>
+  </details>
+
+  <div class="consent">
+    <input id="f_ok" type="checkbox">
+    <label for="f_ok">He leído el aviso de privacidad y acepto que mis respuestas se usen para los fines que ahí se indican.</label>
+  </div>
+
+  <div class="escala" aria-hidden="true">
+    <div><b>1</b><span>Nunca</span></div>
+    <div><b>2</b><span>Rara vez</span></div>
+    <div><b>3</b><span>Algunas veces</span></div>
+    <div><b>4</b><span>Frecuentemente</span></div>
+    <div><b>5</b><span>Casi siempre</span></div>
+  </div>
+
+  <div id="err1" class="aviso aviso-err" hidden></div>
+  <div style="margin-top:18px"><button id="btnIniciar" class="btn" type="button">Comenzar el test</button></div>
+</section>
+
+<!-- ══ 2. Preguntas ═══════════════════════════════════════ -->
+<section id="p2" hidden>
+  <div class="prog">
+    <div class="prog-in">
+      <span class="prog-txt"><span id="pgN">0</span>/30</span>
+      <div class="barra"><i id="pgBar"></i></div>
+    </div>
+  </div>
+  <div id="listaQ"></div>
+  <div id="err2" class="aviso aviso-err" hidden></div>
+  <div style="margin-top:18px"><button id="btnEnviar" class="btn" type="button">Enviar mis respuestas</button></div>
+  <div style="margin-top:10px"><button id="btnVolver" class="btn btn-fant" type="button">Volver a mis datos</button></div>
+</section>
+
+<!-- ══ 3. Cierre — sin resultados ═════════════════════════ -->
+<section id="p3" hidden><div class="card centro" id="cierre"></div></section>
+
+<p class="pie">Comité de Mujeres Emprendedoras · Famo Alimentos · Hecho por Diego Muñoz</p>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — lo único que normalmente vas a querer tocar
+   ===================================================================== */
+const CONFIG = {
+  ENDPOINT_URL   : "https://script.google.com/macros/s/AKfycbyJnE2Ua2LauaaTl0MHwsngmFyXoJ0CNfoIzuULne6HKoysoLik6UX8nYBG7tN3POP5/exec",
+  CORREO_DESTINO : "comitemujerescluster@gmail.com",   // aviso de privacidad y respaldo por mailto
+  HOJA           : "Mujeres",                          // pestaña del libro de registro
+  GUARDAR_AVANCE : true                                // recupera el avance si se cierra la página
+};
+
+/* =====================================================================
+   INSTRUMENTO — 30 afirmaciones, 3 áreas, escala 1-5
+   ===================================================================== */
+const DATOS = {"areas": {"Vinculación": {"clave": "vin", "hex": "#2E7D6B", "bg": "#E4F0EC", "bd": "#B9D3CB", "desc": "Construir relaciones, alianzas y acuerdos entre organizaciones.", "define": "Capacidad para abrir y sostener relaciones con empresas, productores, instituciones educativas y organismos, detectar necesidades comunes entre ellos y convertirlas en acuerdos de colaboración."}, "Capacitación": {"clave": "cap", "hex": "#3D6B8F", "bg": "#E2EAF1", "bd": "#B7C9D9", "desc": "Detectar necesidades de formación y organizar programas.", "define": "Capacidad para identificar qué necesita aprender cada tipo de participante, diseñar el programa que lo resuelve, conseguir a quien lo imparta y verificar después que lo aprendido se aplicó."}, "Atracción Talento": {"clave": "atr", "hex": "#B07A22", "bg": "#F6EEDC", "bd": "#E4D2A8", "desc": "Identificar, entrevistar y sumar a las personas indicadas.", "define": "Capacidad para localizar perfiles adecuados, establecer contacto con candidatos desconocidos, obtener información relevante en entrevista y juzgar el ajuste real entre la persona y la organización."}}, "preguntas": [{"a": "Vinculación", "t": "Me siento identificada con el proyecto clúster Mujeres Emprendedoras."}, {"a": "Vinculación", "t": "Puedo generar confianza con un socio que al principio se muestra cerrado a hablar conmigo."}, {"a": "Vinculación", "t": "Tengo facilidad para establecer relaciones profesionales con personas que no conozco."}, {"a": "Vinculación", "t": "Me resulta sencillo identificar oportunidades de colaboración entre diferentes organizaciones."}, {"a": "Vinculación", "t": "Tengo facilidad para contactar empresas, productores e instituciones para presentarles un proyecto."}, {"a": "Vinculación", "t": "Tengo facilidad para negociar acuerdos en los que diferentes participantes tienen intereses distintos."}, {"a": "Vinculación", "t": "Puedo identificar necesidades comunes entre diferentes empresas y convertirlas en oportunidades de colaboración."}, {"a": "Vinculación", "t": "Tengo iniciativa para buscar nuevos contactos y oportunidades sin esperar a que me indiquen con quién relacionarme."}, {"a": "Vinculación", "t": "Me interesa conocer las necesidades y problemáticas del sector agroindustrial para generar proyectos de colaboración."}, {"a": "Vinculación", "t": "Me siento cómoda participando en reuniones con empresarios, productores, instituciones educativas y organismos gubernamentales."}, {"a": "Capacitación", "t": "Tengo facilidad para identificar las necesidades de capacitación de diferentes tipos de participantes."}, {"a": "Capacitación", "t": "Tengo facilidad para organizar cursos, talleres, seminarios y eventos de formación."}, {"a": "Capacitación", "t": "Puedo desarrollar un programa de capacitación considerando objetivos, temas, participantes y tiempos."}, {"a": "Capacitación", "t": "Me siento cómoda hablando frente a grupos de personas."}, {"a": "Capacitación", "t": "Tengo facilidad para identificar especialistas o instituciones que puedan impartir capacitación especializada."}, {"a": "Capacitación", "t": "Doy seguimiento a los participantes después de una capacitación para conocer si aplicaron lo aprendido."}, {"a": "Capacitación", "t": "Me interesa mantenerme actualizada sobre nuevas tecnologías, procesos y tendencias del sector agroindustrial."}, {"a": "Capacitación", "t": "Soy capaz de identificar oportunidades de colaboración con universidades, centros de investigación y especialistas para desarrollar programas de capacitación."}, {"a": "Capacitación", "t": "Soy organizada para llevar registros de participantes, asistencia, evaluaciones y resultados de capacitación."}, {"a": "Capacitación", "t": "Prefiero que otras personas se encarguen de organizar y coordinar cursos o eventos de capacitación.", "inv": true}, {"a": "Atracción Talento", "t": "Tengo facilidad para identificar personas que cuentan con las competencias necesarias para una determinada posición."}, {"a": "Atracción Talento", "t": "Me resulta sencillo establecer contacto con candidatos que no conozco previamente."}, {"a": "Atracción Talento", "t": "Soy capaz de identificar las principales fortalezas de una persona durante una entrevista."}, {"a": "Atracción Talento", "t": "Puedo diferenciar entre una persona que tiene experiencia y una que realmente tiene potencial para desarrollarse en una posición."}, {"a": "Atracción Talento", "t": "Tengo facilidad para realizar entrevistas y obtener información relevante del candidato."}, {"a": "Atracción Talento", "t": "Tengo facilidad para establecer relaciones profesionales con universidades, instituciones educativas y organizaciones para atraer talento."}, {"a": "Atracción Talento", "t": "Puedo identificar perfiles especializados relacionados con el sector agroindustrial."}, {"a": "Atracción Talento", "t": "Tengo facilidad para evaluar si un candidato se adapta a la cultura y necesidades de una organización."}, {"a": "Atracción Talento", "t": "Tengo facilidad para generar una red de contactos profesionales que pueda utilizar para futuras oportunidades de talento."}, {"a": "Atracción Talento", "t": "Me considero una persona persuasiva al presentar oportunidades profesionales."}], "lectura": {"Vinculación": {"Alta": "Se mueve con soltura para abrir puertas y sostener acuerdos entre organizaciones. Puede encabezar el contacto del comité con empresas e instituciones.", "Media alta": "Tiene la base para vincular. El punto fino está en las negociaciones donde hay varias partes con intereses distintos.", "Media": "Puede participar en vinculación con acompañamiento cercano y objetivos acotados.", "Baja": "Es el área a desarrollar primero. Conviene empezar acompañando reuniones antes de llevarlas."}, "Capacitación": {"Alta": "Puede diseñar y coordinar programas de formación de principio a fin, incluido el seguimiento posterior.", "Media alta": "Organiza bien. Donde más puede crecer es en el registro y en el seguimiento después del curso.", "Media": "Aporta con solvencia en la operación de los eventos. El diseño del programa todavía requiere apoyo.", "Baja": "Conviene iniciar apoyando la logística antes de asumir el diseño de programas."}, "Atracción Talento": {"Alta": "Puede llevar procesos de atracción completos: búsqueda, entrevista y evaluación de ajuste.", "Media alta": "Buena base para reclutar. La entrevista a profundidad es donde más puede crecer.", "Media": "Puede apoyar en la búsqueda y el primer contacto, con revisión de un segundo par de ojos.", "Baja": "Es el área con mayor margen de desarrollo. Conviene formación en entrevista y evaluación de perfiles."}}, "acciones": {"Vinculación": {"Alta": ["Encabeza el primer contacto del comité con empresas e instituciones nuevas.", "Acompaña a integrantes de nivel medio en sus primeras reuniones de vinculación.", "Deja por escrito cómo abres y cierras una conversación: es un activo que el comité puede replicar."], "Media alta": ["Pide llevar la voz en una negociación con más de dos partes, con alguien de nivel alto como respaldo.", "Amplía la red fuera del círculo conocido: una institución nueva por trimestre.", "Escribe el objetivo de cada reunión antes de entrar; es lo que más rápido eleva el resultado."], "Media": ["Participa en reuniones de vinculación con un objetivo definido de antemano y acotado.", "Trabaja en pareja con alguien de nivel alto durante los primeros contactos.", "Practica la presentación del proyecto en 90 segundos hasta que salga sin notas."], "Baja": ["Empieza acompañando reuniones antes de llevarlas tú.", "Formación en comunicación profesional y negociación básica.", "Fija una meta pequeña y medible: tres contactos nuevos al mes."]}, "Capacitación": {"Alta": ["Diseña y coordina un programa completo del comité, del diagnóstico de necesidades al seguimiento.", "Forma a otra integrante en el diseño de programas.", "Instala el sistema de registro y evaluación que use todo el comité."], "Media alta": ["Cierra el ciclo: define desde el inicio cómo vas a medir si lo aprendido se aplicó.", "Estandariza tu registro de asistencia, evaluación y resultados.", "Suma un especialista o institución externa a tu próximo programa."], "Media": ["Toma la operación completa de un evento antes de asumir el diseño.", "Observa el diseño de un programa de principio a fin junto a alguien de nivel alto.", "Construye tu directorio de instructores e instituciones del sector."], "Baja": ["Apoya primero la logística de un curso ya diseñado.", "Formación en detección de necesidades de capacitación.", "Practica hablar frente a grupo en sesiones pequeñas antes de las grandes."]}, "Atracción Talento": {"Alta": ["Lleva procesos completos y define el perfil junto con la organización que lo solicita.", "Estandariza la guía de entrevista que use el comité.", "Encabeza la relación con universidades e instituciones para atraer talento."], "Media alta": ["Entrenamiento en entrevista por competencias: es el salto que más te aporta.", "Pide retroalimentación sobre tus evaluaciones de ajuste cultural y contrástalas con el resultado real.", "Da seguimiento a las personas colocadas a los tres meses; ahí se aprende a calibrar."], "Media": ["Apoya la búsqueda y el primer contacto con revisión de un segundo par de ojos.", "Observa entrevistas completas antes de conducirlas sola.", "Trabaja con casos reales la diferencia entre experiencia y potencial."], "Baja": ["Formación en entrevista y evaluación de perfiles.", "Empieza construyendo la red de contactos antes de asumir la evaluación.", "Acompaña a alguien de nivel alto durante un proceso de principio a fin."]}}};
+const AREAS = DATOS.areas, PREGUNTAS = DATOS.preguntas, LECTURA = DATOS.lectura, ACCIONES = DATOS.acciones;
+const ETIQUETAS = ["Nunca","Rara vez","Algunas veces","Frecuentemente","Casi siempre"];
+
+/* Umbrales por área (10 reactivos, rango 10-50).
+   Cada nivel equivale a un punto de promedio en la escala de respuesta:
+   Alta 4.1-5.0 · Media alta 3.1-4.0 · Media 2.1-3.0 · Baja 1.0-2.0 */
+const UMBRALES = [[41,"Alta"],[31,"Media alta"],[21,"Media"],[0,"Baja"]];
+const NIVEL_COLOR = {"Alta":"#2E7D6B","Media alta":"#3D6B8F","Media":"#B07A22","Baja":"#BF4730"};
+
+/* =====================================================================
+   Utilidades
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const respuestas = new Array(30).fill(null);
+let enviando = false, intentos = 0;
+
+const puntos = (i,v) => PREGUNTAS[i].inv ? 6 - v : v;
+function nivel(p){ for(const [min,nv] of UMBRALES) if(p>=min) return nv; return "Baja"; }
+
+function calcular(){
+  const p = {"Vinculación":0,"Capacitación":0,"Atracción Talento":0};
+  respuestas.forEach((v,i)=> p[PREGUNTAS[i].a] += puntos(i,v));
+  const total = p["Vinculación"] + p["Capacitación"] + p["Atracción Talento"];
+  const orden = Object.keys(AREAS).slice().sort((a,b)=> p[b]-p[a]);
+  return {p, total, general: total/150, fuerte:orden[0], media:orden[1], oportunidad:orden[2]};
+}
+function error(sel,msg){ const el=$(sel); el.innerHTML=msg; el.hidden=false; el.scrollIntoView({block:"center",behavior:"smooth"}); }
+
+/* Almacenamiento tolerante a fallos: si el navegador lo bloquea, no pasa nada */
+const guardar = (k,v)=>{ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const leer    = k =>{ try{ const s=localStorage.getItem(k); return s?JSON.parse(s):null; }catch(e){ return null; } };
+const borrar  = k =>{ try{ localStorage.removeItem(k); }catch(e){} };
+const CLAVE = "test_vca_avance";
+
+$("#pv_correo").textContent = CONFIG.CORREO_DESTINO;
+
+/* =====================================================================
+   Pantalla 1 → 2
+   ===================================================================== */
+$("#btnIniciar").addEventListener("click", ()=>{
+  const n = $("#f_nombre").value.trim(), e = $("#f_correo").value.trim();
+  if(n.length < 3) return error("#err1","Escribe tu nombre completo para continuar.");
+  if(e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return error("#err1","Revisa el correo: parece incompleto.");
+  if(!$("#f_ok").checked) return error("#err1","Para continuar necesitas aceptar el aviso de privacidad.");
+  $("#err1").hidden = true; $("#p1").hidden = true; $("#p2").hidden = false;
+  window.scrollTo({top:0});
+});
+$("#btnVolver").addEventListener("click", ()=>{ $("#p2").hidden=true; $("#p1").hidden=false; window.scrollTo({top:0}); });
+
+/* Pinta las 30 preguntas agrupadas por área */
+(function pintar(){
+  let html = "", areaActual = "";
+  PREGUNTAS.forEach((q,i)=>{
+    const n = i+1, A = AREAS[q.a];
+    if(q.a !== areaActual){
+      areaActual = q.a;
+      html += `<div class="bloque b-${A.clave}"><h3>${q.a}</h3><p>${A.desc}</p></div>`;
+    }
+    const opts = ETIQUETAS.map((et,k)=>`
+      <label><input type="radio" name="q${n}" value="${k+1}">
+        <span class="op-cara"><b>${k+1}</b><span>${et}</span></span></label>`).join("");
+    html += `<article class="q" id="q${n}">
+      <div class="q-cab"><span class="q-num" style="background:${A.hex}">${n}</span><span class="q-txt">${esc(q.t)}</span></div>
+      <div class="opts" role="radiogroup" aria-label="Pregunta ${n}">${opts}</div></article>`;
+  });
+  $("#listaQ").innerHTML = html;
+})();
+
+function refrescarProgreso(){
+  const hechas = respuestas.filter(v=>v!==null).length;
+  $("#pgN").textContent = hechas;
+  $("#pgBar").style.width = (hechas/30*100)+"%";
+  return hechas;
+}
+
+$("#listaQ").addEventListener("change", ev=>{
+  if(ev.target.type!=="radio") return;
+  const n = +ev.target.name.slice(1);
+  respuestas[n-1] = +ev.target.value;
+  document.getElementById("q"+n).classList.remove("falta");
+  if(refrescarProgreso()===30 && !$("#err2").hidden) $("#err2").hidden = true;
+  if(CONFIG.GUARDAR_AVANCE) guardar(CLAVE, {r:respuestas, n:$("#f_nombre").value, c:$("#f_correo").value});
+});
+
+/* Recupera un avance previo, si lo hay */
+(function recuperar(){
+  if(!CONFIG.GUARDAR_AVANCE) return;
+  const g = leer(CLAVE);
+  if(!g || !Array.isArray(g.r) || !g.r.some(v=>v!==null)) return;
+  g.r.forEach((v,i)=>{
+    if(v===null) return;
+    respuestas[i] = v;
+    const el = document.querySelector(`input[name="q${i+1}"][value="${v}"]`);
+    if(el) el.checked = true;
+  });
+  if(g.n) $("#f_nombre").value = g.n;
+  if(g.c) $("#f_correo").value = g.c;
+  const hechas = refrescarProgreso();
+  const av = document.createElement("div");
+  av.className = "aviso";
+  av.style.cssText = "background:var(--azulBg);border-color:var(--azulBd);color:var(--azulP);font-size:13px";
+  av.innerHTML = `Recuperamos tu avance anterior: llevabas <b>${hechas} de 30</b> respuestas.
+    <button type="button" id="btnLimpiar" style="margin-left:6px;background:none;border:0;color:var(--azulP);
+    text-decoration:underline;cursor:pointer;font:inherit;font-weight:700">Empezar de nuevo</button>`;
+  $("#p1").insertBefore(av, $("#err1"));
+  av.querySelector("#btnLimpiar").addEventListener("click", ()=>{ borrar(CLAVE); location.reload(); });
+})();
+
+/* =====================================================================
+   Envío
+   ===================================================================== */
+$("#btnEnviar").addEventListener("click", enviar);
+
+async function enviar(){
+  if(enviando) return;
+  const faltan = respuestas.map((v,i)=>v===null?i+1:null).filter(Boolean);
+  if(faltan.length){
+    faltan.forEach(n=>document.getElementById("q"+n).classList.add("falta"));
+    error("#err2", `Te faltan ${faltan.length} ${faltan.length===1?"respuesta":"respuestas"}: pregunta${faltan.length>1?"s":""} ${faltan.slice(0,8).join(", ")}${faltan.length>8?"…":""}.`);
+    document.getElementById("q"+faltan[0]).scrollIntoView({block:"center",behavior:"smooth"});
+    return;
+  }
+  enviando = true; intentos++;
+  const btn = $("#btnEnviar"); btn.disabled = true; btn.textContent = "Enviando…";
+
+  const ahora = new Date();
+  const datos = {
+    nombre: $("#f_nombre").value.trim(),
+    correo: $("#f_correo").value.trim(),
+    fecha : ahora.toLocaleDateString("es-MX",{day:"2-digit",month:"2-digit",year:"numeric"}),
+    hora  : ahora.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})
+  };
+  const res = calcular();
+
+  const encabezados = ["Fecha","Hora","Nombre","Correo",
+    "Vinculación","Capacitación","Atracción Talento","Total","General %",
+    "Área fuerte","Área de oportunidad"].concat(PREGUNTAS.map((q,i)=>"P"+(i+1)));
+  const valores = [datos.fecha, datos.hora, datos.nombre, datos.correo,
+    res.p["Vinculación"], res.p["Capacitación"], res.p["Atracción Talento"], res.total,
+    (res.general*100).toFixed(1), res.fuerte, res.oportunidad].concat(respuestas);
+
+  let ok = false;
+  try{
+    if(/^https:\/\/script\.google\.com/.test(CONFIG.ENDPOINT_URL)){
+      const r = await fetch(CONFIG.ENDPOINT_URL, {
+        method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify({
+          remitente:"Comité de Mujeres Emprendedoras",
+          asunto:`Test Vinculación · Capacitación · Atracción — ${datos.nombre} · ${datos.fecha}`,
+          html: correoHTML(datos,res),
+          hoja: CONFIG.HOJA, encabezados, valores
+        })
+      });
+      ok = r.ok;
+    }
+  }catch(err){ ok = false; }
+
+  enviando = false;
+  cerrar(ok, datos);
+}
+
+function cerrar(ok, datos){
+  if(ok){
+    borrar(CLAVE);
+    $("#p2").hidden = true; $("#p3").hidden = false;
+    $("#cierre").innerHTML = `
+      <div class="palomita"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+        stroke="#2E7D6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+      <p class="eyebrow">Enviado</p>
+      <h2>Gracias, ${esc(datos.nombre.split(" ")[0])}</h2>
+      <p class="lead" style="margin-bottom:0">Tus respuestas se enviaron correctamente. Ya puedes cerrar esta página.</p>
+      <p style="font-size:12.5px;color:#A39C8C;margin-top:16px">El comité revisará los resultados y se pondrá en contacto contigo.</p>`;
+    window.scrollTo({top:0});
+    return;
+  }
+  const btn = $("#btnEnviar");
+  btn.disabled = false; btn.textContent = "Intentar enviar de nuevo";
+  if(intentos < 3){
+    error("#err2","No se pudo enviar. Revisa tu conexión y toca “Intentar enviar de nuevo”.");
+  }else{
+    const asunto = encodeURIComponent(`Test VCA · ${datos.nombre} · ${datos.fecha}`);
+    const L = ["TEST VINCULACIÓN · CAPACITACIÓN · ATRACCIÓN — respuestas sin procesar",
+               "Participante: "+datos.nombre];
+    if(datos.correo) L.push("Correo: "+datos.correo);
+    L.push("Fecha: "+datos.fecha+" "+datos.hora,"");
+    respuestas.forEach((v,i)=> L.push(String(i+1).padStart(2,"0")+": "+v));
+    error("#err2", `El envío automático sigue sin responder. Usa este respaldo para que tus respuestas no se pierdan:
+      <a class="btn" style="margin-top:10px;background:#8C3021" href="mailto:${CONFIG.CORREO_DESTINO}?subject=${asunto}&body=${encodeURIComponent(L.join("\n"))}">Enviar por correo</a>`);
+  }
+}
+
+/* =====================================================================
+   Correo que recibe el comité — la participante no ve nada de esto
+   ===================================================================== */
+function correoHTML(datos,res){
+  const nombres = Object.keys(AREAS);
+  const pct = (res.general*100).toFixed(1);
+
+  const tarjeta = a=>{
+    const A = AREAS[a], p = res.p[a], nv = nivel(p);
+    return `<td width="33%" valign="top" style="padding:4px">
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:${A.bg};border:1px solid ${A.bd};border-radius:10px">
+        <tr><td align="center" style="padding:14px 8px;font-family:Arial,sans-serif">
+          <div style="font-size:10px;letter-spacing:1.1px;font-weight:bold;color:${A.hex}">${a.toUpperCase()}</div>
+          <div style="font-family:Georgia,serif;font-size:38px;color:${A.hex};padding:8px 0 0;line-height:1">${p}</div>
+          <div style="font-size:10px;color:#8E8778;padding-top:2px">de 50</div>
+          <div style="font-size:11px;font-weight:bold;letter-spacing:1px;color:${NIVEL_COLOR[nv]};padding-top:5px">${nv.toUpperCase()}</div>
+        </td></tr></table></td>`;
+  };
+
+  const bloque = a=>{
+    const A = AREAS[a], nv = nivel(res.p[a]);
+    const li = ACCIONES[a][nv].map(x=>`<li style="padding-bottom:4px">${esc(x)}</li>`).join("");
+    return `<tr><td style="padding:0 0 14px">
+      <div style="font-size:11px;font-weight:bold;color:${A.hex};letter-spacing:.8px;padding-bottom:4px">${a.toUpperCase()} · ${nv}</div>
+      <div style="font-size:13px;color:#453F35;line-height:1.55">${LECTURA[a][nv]}</div>
+      <ul style="font-size:12.5px;color:#453F35;line-height:1.5;margin:8px 0 0;padding-left:18px">${li}</ul></td></tr>`;
+  };
+
+  const filas = PREGUNTAS.map((q,i)=>`
+    <tr style="background:${i%2?"#FBFAF6":"#F3EFE5"}">
+      <td style="padding:5px 7px;font-size:11px;color:#8E8778;width:24px">${i+1}</td>
+      <td style="padding:5px 7px;font-size:11px;color:#453F35">${esc(q.t)}${q.inv?' <span style="color:#B07A22">(inversa)</span>':""}</td>
+      <td style="padding:5px 7px;font-size:11px;color:${AREAS[q.a].hex};white-space:nowrap">${q.a}</td>
+      <td align="center" style="padding:5px 7px;font-size:12px;color:#8E8778">${respuestas[i]}</td>
+      <td align="center" style="padding:5px 7px;font-size:12px;font-weight:bold;color:#2A2823">${puntos(i,respuestas[i])}</td>
+    </tr>`).join("");
+
+  return `<div style="background:#EFEDE6;padding:18px 10px;font-family:Arial,Helvetica,sans-serif">
+  <table width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#FBFAF6;border:1px solid #DFD9CA;border-radius:12px;overflow:hidden">
+
+    <tr><td style="background:#FBFAF6;border-bottom:3px solid #1F4E78;padding:14px 18px">
+      <table width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td width="62" valign="middle"><img src="cid:logofamo" alt="Famo Alimentos" height="52" style="display:block;border:0"></td>
+        <td valign="middle" style="padding-left:12px">
+          <div style="font-family:Georgia,serif;font-size:18px;color:#2A2823">Test — Vinculación · Capacitación · Atracción</div>
+          <div style="font-size:10px;color:#1F4E78;letter-spacing:1.3px;font-weight:bold;padding-top:4px">COMITÉ DE MUJERES EMPRENDEDORAS · ${esc(datos.fecha)} ${esc(datos.hora)}</div>
+        </td></tr></table></td></tr>
+
+    <tr><td style="padding:18px 18px 6px">
+      <div style="font-family:Georgia,serif;font-size:22px;color:#2A2823">${esc(datos.nombre)}</div>
+      <div style="font-size:12px;color:#6B655A;padding-top:3px">${datos.correo?esc(datos.correo):"sin correo capturado"}</div>
+    </td></tr>
+
+    <tr><td style="padding:10px 14px 0"><table width="100%" cellpadding="0" cellspacing="0"><tr>
+      ${nombres.map(tarjeta).join("")}</tr></table></td></tr>
+
+    <tr><td style="padding:14px 18px 0">
+      <table width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid #DFD9CA;border-radius:10px">
+        <tr><td style="padding:14px 16px">
+          <div style="font-size:10px;letter-spacing:1.4px;color:#1F4E78;font-weight:bold">RESULTADO GENERAL</div>
+          <table width="100%" cellpadding="0" cellspacing="0" style="padding-top:6px"><tr>
+            <td valign="middle" width="120">
+              <div style="font-family:Georgia,serif;font-size:34px;color:#2E7D6B;line-height:1">${pct}%</div>
+              <div style="font-size:11px;color:#8E8778;padding-top:2px">${res.total} de 150 puntos</div></td>
+            <td valign="middle" style="font-size:12px;color:#453F35;line-height:1.5;padding-left:10px">
+              Área más fuerte: <b style="color:${AREAS[res.fuerte].hex}">${res.fuerte}</b><br>
+              Área intermedia: <b style="color:${AREAS[res.media].hex}">${res.media}</b><br>
+              Área de oportunidad: <b style="color:${AREAS[res.oportunidad].hex}">${res.oportunidad}</b>
+            </td></tr></table></td></tr></table></td></tr>
+
+    <tr><td style="padding:16px 18px 0">
+      <div style="font-size:10px;letter-spacing:1.4px;color:#1F4E78;font-weight:bold;border-bottom:2px solid #1F4E78;padding-bottom:5px;margin-bottom:12px">LECTURA Y SIGUIENTES PASOS</div>
+      <table width="100%" cellpadding="0" cellspacing="0">${nombres.map(bloque).join("")}</table></td></tr>
+
+    <tr><td style="padding:12px 18px 0">
+      <div style="font-size:10px;letter-spacing:1.4px;color:#1F4E78;font-weight:bold;padding-bottom:7px">DETALLE DE RESPUESTAS</div>
+      <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #DFD9CA;border-radius:8px;overflow:hidden">
+        <tr style="background:#EFEAE0">
+          <td style="padding:5px 7px;font-size:9px;color:#8E8778">#</td>
+          <td style="padding:5px 7px;font-size:9px;color:#8E8778">AFIRMACIÓN</td>
+          <td style="padding:5px 7px;font-size:9px;color:#8E8778">ÁREA</td>
+          <td align="center" style="padding:5px 7px;font-size:9px;color:#8E8778">RESP</td>
+          <td align="center" style="padding:5px 7px;font-size:9px;color:#8E8778">PTS</td></tr>
+        ${filas}</table>
+      <div style="font-size:10px;color:#8E8778;padding-top:6px;line-height:1.4">
+        La afirmación 20 está redactada en sentido inverso, por eso sus puntos se calculan al revés (1↔5).
+        Los niveles corresponden al promedio por afirmación: Alta 4.1-5.0 · Media alta 3.1-4.0 · Media 2.1-3.0 · Baja 1.0-2.0.</div>
+    </td></tr>
+
+    <tr><td align="center" style="padding:16px 18px 20px;font-size:10px;color:#A39C8C;letter-spacing:.4px;line-height:1.6">
+      Instrumento de autopercepción: muestra fortalezas y áreas de desarrollo, no califica ni etiqueta.<br>
+      No es una prueba psicométrica validada ni sirve para evaluar el desempeño.<br>
+      Comité de Mujeres Emprendedoras · Famo Alimentos · Hecho por Diego Muñoz</td></tr>
+  </table></div>`;
+}
+</script>
+</body>
+</html>
